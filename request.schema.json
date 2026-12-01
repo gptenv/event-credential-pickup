@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "registrations": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attendee": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "credential": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "paid": {
+            "type": "boolean"
+          },
+          "delegation": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "attendee",
+          "credential",
+          "paid",
+          "delegation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requests": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attendee": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "collector": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "authorized": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "attendee",
+          "collector",
+          "authorized"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "registrations",
+    "requests"
+  ],
+  "additionalProperties": false
+}
